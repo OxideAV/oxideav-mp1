@@ -51,6 +51,7 @@ const CODEC_ID: &str = "mp1";
 /// at decoder-construction time (or at runtime via
 /// [`Mp1Decoder::set_concealment`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[non_exhaustive]
 pub enum ConcealmentMode {
     /// Mute the offending frame: the decoder emits silence for the
     /// frame and rings the synthesis filterbank history out with

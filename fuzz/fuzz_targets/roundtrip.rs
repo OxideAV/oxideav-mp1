@@ -185,17 +185,13 @@ fuzz_target!(|data: &[u8]| {
     // ---- 6. Free-format Layer I geometry oracle. ----
     if sel == 7 {
         let kbps = 40u16 + u16::from(data[1]) % 200;
-        let params = EncodeParams {
-            bitrate: Bitrate::Fixed(320), // ignored when free_format_kbps is Some
-            free_format_kbps: Some(kbps),
-            sampling_frequency: 44_100,
-            mode: Mode::SingleChannel,
-            emit_crc: false,
-            layer: LayerSelect::LayerI,
-            psychoacoustic: false,
-            psy_model: PsyModel::Model2,
-            vbr_target_mnr_db: None,
-        };
+        // The fixed bitrate is ignored once free-format is set.
+        let params = EncodeParams::new(Bitrate::Fixed(320), 44_100, Mode::SingleChannel)
+            .with_free_format(kbps)
+            .with_emit_crc(false)
+            .with_layer(LayerSelect::LayerI)
+            .with_psychoacoustic(false)
+            .with_psy_model(PsyModel::Model2);
         let mut enc = Mp1FrameEncoder::new(params);
         let mut pcm = [0.0f64; 384];
         for (i, s) in pcm.iter_mut().enumerate() {

@@ -101,6 +101,7 @@ pub fn allocation_bits(allocation: u8) -> Option<u8> {
 
 /// Errors that can arise while decoding Layer I audio data.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum DecodeError {
     /// The bitstream ran out of bits while a field was being read.
     UnexpectedEnd,
@@ -137,6 +138,7 @@ impl std::error::Error for DecodeError {}
 /// slice (§2.3: "The byte order of multi-byte words is most
 /// significant byte first"; the bitstream syntax of §2.4.1 is read
 /// MSB-first within each byte).
+#[doc(hidden)]
 #[derive(Debug)]
 pub struct BitReader<'a> {
     bytes: &'a [u8],

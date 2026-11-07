@@ -6,6 +6,16 @@ to [SemVer](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- API hygiene: the error enums `DecodeError`, `EncodeError`, `HeaderError`, `FreeFormatProbeError`, `Layer2HeaderError`, `Layer2AllocationFieldError`, `Layer2ScalefactorFieldError`, `Layer2SamplesFieldError` and `Layer2EncodeError`, the option enums `ConcealmentMode` and `PsyModel`, and the records `EncodeParams`, `Layer2HeaderParams`, `FrameHeader` and `FreeFormatFrameLength` are now `#[non_exhaustive]`. Build `EncodeParams` / `Layer2HeaderParams` with `new` + `with_*`.
+- API hygiene: `BitReader` and `BitWriter` are now `#[doc(hidden)]` (internal bit I/O, kept `pub` for tests and fuzzing).
+- The header-field enums `Id`, `Layer`, `LayerSelect`, `Mode`, `Emphasis`, `Bitrate` and `CrcStatus` stay exhaustive because the frame header fixes their value sets.
+
+### Added
+
+- `Layer2HeaderParams::with_mode_extension` / `with_padding` / `with_private` / `with_copyright` / `with_original` / `with_emphasis` / `with_has_crc`.
+
 ### Added
 
 - **Dedicated fuzz campaign — four new cargo-fuzz targets + a daily

@@ -211,6 +211,7 @@ pub fn quantize(value: f64, scf: f64, nb: u8) -> u32 {
 /// A bit sink that packs values MSB-first into a byte vector
 /// (§2.3 / §2.4.1.5: the Layer I bitstream is written most-significant
 /// bit first within each byte).
+#[doc(hidden)]
 #[derive(Debug, Default)]
 pub struct BitWriter {
     bytes: Vec<u8>,
@@ -1242,6 +1243,7 @@ pub fn select_layer2_vbr_bitrate(
 
 /// Errors raised while packing a Layer II frame header.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Layer2HeaderError {
     /// `sampling_frequency` is not on the MPEG-1 (44.1 / 48 / 32 kHz)
     /// nor the MPEG-2 LSF (16 / 22.05 / 24 kHz) Layer II tables.
@@ -1316,6 +1318,7 @@ pub fn bitrate_index_layer2(kbps: u16, id_bit: u8) -> Option<u8> {
 /// `mode_extension` are carried verbatim; the writer does not
 /// recompute padding from the per-frame byte budget.
 #[derive(Debug, Clone, Copy)]
+#[non_exhaustive]
 pub struct Layer2HeaderParams {
     /// Sampling frequency in Hz; must be one of the six allowed
     /// values listed above.
@@ -1366,6 +1369,55 @@ impl Layer2HeaderParams {
             emphasis: Emphasis::None,
             has_crc: false,
         }
+    }
+
+    /// Set [`Self::mode_extension`].
+    #[must_use]
+    pub fn with_mode_extension(mut self, v: ModeExtension) -> Layer2HeaderParams {
+        self.mode_extension = v;
+        self
+    }
+
+    /// Set [`Self::padding`].
+    #[must_use]
+    pub fn with_padding(mut self, v: bool) -> Layer2HeaderParams {
+        self.padding = v;
+        self
+    }
+
+    /// Set [`Self::private`].
+    #[must_use]
+    pub fn with_private(mut self, v: bool) -> Layer2HeaderParams {
+        self.private = v;
+        self
+    }
+
+    /// Set [`Self::copyright`].
+    #[must_use]
+    pub fn with_copyright(mut self, v: bool) -> Layer2HeaderParams {
+        self.copyright = v;
+        self
+    }
+
+    /// Set [`Self::original`].
+    #[must_use]
+    pub fn with_original(mut self, v: bool) -> Layer2HeaderParams {
+        self.original = v;
+        self
+    }
+
+    /// Set [`Self::emphasis`].
+    #[must_use]
+    pub fn with_emphasis(mut self, v: Emphasis) -> Layer2HeaderParams {
+        self.emphasis = v;
+        self
+    }
+
+    /// Set [`Self::has_crc`].
+    #[must_use]
+    pub fn with_has_crc(mut self, v: bool) -> Layer2HeaderParams {
+        self.has_crc = v;
+        self
     }
 }
 
@@ -1473,6 +1525,7 @@ pub fn write_layer2_header(
 
 /// Errors raised while writing the §2.4.1.6 Layer II allocation field.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Layer2AllocationFieldError {
     /// `nch` was not `1` or `2`.
     UnsupportedChannelCount(usize),
@@ -1771,6 +1824,7 @@ impl Default for Layer2ScalefactorFieldInput {
 /// All shapes are validated before any bit is written; on error nothing
 /// is appended to the writer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Layer2ScalefactorFieldError {
     /// `nch` was not `1` or `2`.
     UnsupportedChannelCount(usize),
@@ -2139,6 +2193,7 @@ impl Default for Layer2SamplesFieldInput {
 /// All shapes are validated before any bit is written; on error nothing
 /// is appended to the writer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Layer2SamplesFieldError {
     /// `nch` was not `1` or `2`.
     UnsupportedChannelCount(usize),
@@ -2577,6 +2632,7 @@ pub fn quantize_layer2_sample(value: f64, scf: f64, class: &QuantClass) -> u32 {
 /// Errors raised while encoding a Layer II frame at the top level
 /// ([`encode_layer2_frame`]).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Layer2EncodeError {
     /// A Layer II frame requires `1` or `2` channels; everything else is
     /// out of the §2.4.2.3 syntax.
@@ -3118,6 +3174,7 @@ pub enum LayerSelect {
 /// set, Layer II) encode: the target bitrate and the stream's sampling
 /// frequency and channel mode.
 #[derive(Debug, Clone, Copy)]
+#[non_exhaustive]
 pub struct EncodeParams {
     /// Target bitrate. Must be a fixed Layer I ladder value
     /// ([`Bitrate::Fixed`]) when [`EncodeParams::layer`] is
@@ -3218,6 +3275,7 @@ pub struct EncodeParams {
 /// partition tonality → convolved threshold). Model 2 is the crate's
 /// historical default.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+#[non_exhaustive]
 pub enum PsyModel {
     /// Clause D.1 Psychoacoustic Model 1 ([`crate::model1::Model1`]).
     Model1,
@@ -3312,6 +3370,7 @@ impl EncodeParams {
 
 /// Errors raised while encoding a Layer I frame.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum EncodeError {
     /// The PCM input did not carry exactly 384 samples per channel.
     WrongSampleCount {

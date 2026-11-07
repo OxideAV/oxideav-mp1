@@ -93,6 +93,7 @@ const SAMPLING_FREQUENCY_HZ_LSF: [Option<u32>; 4] = [
 
 /// Errors that can arise while parsing a Layer I frame header.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum HeaderError {
     /// Fewer than the four header bytes were available.
     TooShort,
@@ -271,6 +272,7 @@ impl ModeExtension {
 /// selection so a parsed header drives both frame-length computation
 /// and the per-layer audio-data decode.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FrameHeader {
     /// `ID` — algorithm identifier.
     pub id: Id,
@@ -508,6 +510,7 @@ pub fn find_sync(buf: &[u8]) -> Option<usize> {
 /// is what the next syncword's offset measures, less the +1 padding
 /// slot when `padding_bit == 1`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FreeFormatFrameLength {
     /// The §2.4.2.1 base slot count `N = floor(L · bitrate / Fs)` for
     /// this stream, with `L = 12` for Layer I and `L = 144` for
@@ -530,6 +533,7 @@ pub struct FreeFormatFrameLength {
 /// Errors that can arise while probing a free-format frame's length
 /// (§2.4.3.1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum FreeFormatProbeError {
     /// The supplied header does not carry [`Bitrate::Free`]; callers
     /// should use [`FrameHeader::frame_length_bytes`] for non-free
