@@ -6,6 +6,18 @@ to [SemVer](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.0.8](https://github.com/OxideAV/oxideav-mp1/compare/v0.0.7...v0.0.8) - 2026-12-13
+
+### Other
+
+- Use iterator-based loops for strict Clippy on Rust 1.100
+- Repair rustdoc links and mark literal notation as code
+- API hygiene: non_exhaustive errors, options and header/params records; hide bit I/O
+- edition 2024, MSRV 1.95
+- clippy 1.98: manual_slice_fill — reset() uses slice::fill on the analysis/synthesis FIFOs
+- hide internal pub surface from rustdoc/semver (fleet rule 2026-09-01)
+- daily scheduled Fuzz workflow + robustness docs for the five-target harness
+
 ### Changed
 
 - API hygiene: the error enums `DecodeError`, `EncodeError`, `HeaderError`, `FreeFormatProbeError`, `Layer2HeaderError`, `Layer2AllocationFieldError`, `Layer2ScalefactorFieldError`, `Layer2SamplesFieldError` and `Layer2EncodeError`, the option enums `ConcealmentMode` and `PsyModel`, and the records `EncodeParams`, `Layer2HeaderParams`, `FrameHeader` and `FreeFormatFrameLength` are now `#[non_exhaustive]`. Build `EncodeParams` / `Layer2HeaderParams` with `new` + `with_*`.
