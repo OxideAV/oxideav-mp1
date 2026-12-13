@@ -629,9 +629,9 @@ mod tests {
             assert!((s.subbands[0][0].samples[i] - want).abs() < 1e-12);
         }
         // every other subband is unallocated and zero.
-        for sb in 1..SUBBANDS {
-            assert!(!s.subbands[0][sb].allocated);
-            assert_eq!(s.subbands[0][sb].samples, [0.0; SAMPLES_PER_SUBBAND]);
+        for band in &s.subbands[0][1..SUBBANDS] {
+            assert!(!band.allocated);
+            assert_eq!(band.samples, [0.0; SAMPLES_PER_SUBBAND]);
         }
     }
 
@@ -667,10 +667,10 @@ mod tests {
         let data = [0u8; 16];
         let h = header(Mode::SingleChannel, 0);
         let s = decode_audio_data(&h, &data).expect("decode");
-        for sb in 0..SUBBANDS {
-            assert!(!s.subbands[0][sb].allocated);
-            assert_eq!(s.subbands[0][sb].bits, 0);
-            assert_eq!(s.subbands[0][sb].samples, [0.0; SAMPLES_PER_SUBBAND]);
+        for band in &s.subbands[0] {
+            assert!(!band.allocated);
+            assert_eq!(band.bits, 0);
+            assert_eq!(band.samples, [0.0; SAMPLES_PER_SUBBAND]);
         }
     }
 

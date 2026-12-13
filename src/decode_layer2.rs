@@ -593,9 +593,9 @@ mod tests {
         let s = decode_layer2_audio_data(&h, &data).expect("decode");
         assert_eq!(s.channels, 1);
         assert_eq!(s.sblimit, 27);
-        for sb in 0..32 {
-            assert_eq!(s.subbands[0][sb].allocation, 0);
-            for &v in s.subbands[0][sb].samples.iter() {
+        for band in &s.subbands[0] {
+            assert_eq!(band.allocation, 0);
+            for &v in band.samples.iter() {
                 assert_eq!(v, 0.0);
             }
         }
