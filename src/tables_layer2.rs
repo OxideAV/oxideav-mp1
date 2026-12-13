@@ -677,7 +677,7 @@ const TABLE_LSF: AllocationTable = AllocationTable {
 /// frequencies 16; 22,05; 24 kHz", printed p.71) — for **all** bitrate
 /// values. That table has `sblimit = 30` and `Σ nbal = 75` (vs B.2b's
 /// 94) and a strictly narrower per-subband ladder; it is implemented
-/// as [`TABLE_LSF`] above.
+/// as `TABLE_LSF` above.
 ///
 /// When a `(Fs, kbps-per-channel)` combination is not in any "allowed"
 /// list (e.g. an out-of-spec total bitrate × Fs the §2.4.2.3 footnote
